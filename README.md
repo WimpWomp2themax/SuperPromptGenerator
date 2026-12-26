@@ -72,6 +72,27 @@ Toggle flips theme, choice survives reload, system preference wins when no choic
 
 Then `/superprompt add dark mode` would produce the same block and immediately start implementing it.
 
+## T3 Code: "Open in GitHub" sidebar button
+
+This repo ships a [t3.json](t3.json) + [.t3/open-in-github.ps1](.t3/open-in-github.ps1) that add an **Open in GitHub** action to T3 Code's project scripts menu (the same area as "Add project script"). It converts whatever `origin` points at (SSH or HTTPS) to a github.com URL and opens it in your browser.
+
+To add the button to any other repo, copy both files and this minimal `t3.json`:
+
+```json
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "scripts": [
+    {
+      "name": "Open in GitHub",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .t3/open-in-github.ps1",
+      "icon": "build"
+    }
+  ]
+}
+```
+
+macOS/Linux equivalent for the command: `open $(git remote get-url origin | sed -e 's/^git@\(.*\):/https:\/\/\1\//' -e 's/^ssh:\/\/git@/https:\//' -e 's/\.git$//')` (Linux: use `xdg-open`).
+
 ## Notes
 
 - Prefer underscores? Rename `superprompt-generate.md` to `superprompt_generate.md` — the command name is the filename.

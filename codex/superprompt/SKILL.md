@@ -29,6 +29,13 @@ Rules:
 - Fill gaps from the actual workspace instead of placeholders. Write `TBD:` only where the decision is genuinely the user's.
 - Self-contained: someone with no chat history could execute it.
 
+## Settings
+
+Check for ~/.superprompt/settings.json and read it if it exists.
+
+- askQuestions (default true): when true, add this line at the end of the Requirements section: "Feel free to ask me as many questions as you'd like." — and honor it yourself: before starting, ask the user about any decision that is genuinely unclear instead of assuming.
+- extraInstructions (default empty): when set, add it as another line in the Requirements section.
+
 ## Step 2 — Execute immediately
 
 Show the super prompt in a fenced code block, then immediately treat it as the task: start the work now with your normal tools and carry it to completion. Do not wait for confirmation.

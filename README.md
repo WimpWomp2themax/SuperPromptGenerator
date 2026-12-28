@@ -93,6 +93,15 @@ To add the button to any other repo, copy both files and this minimal `t3.json`:
 
 macOS/Linux equivalent for the command: `open $(git remote get-url origin | sed -e 's/^git@\(.*\):/https:\/\/\1\//' -e 's/^ssh:\/\/git@/https:\//' -e 's/\.git$//')` (Linux: use `xdg-open`).
 
+## Settings
+
+`/superprompt-settings` (Codex: `$superprompt-settings`) opens the settings menu. Options live in `~/.superprompt/settings.json` and apply to every generated super prompt:
+
+| Setting | Default | Effect |
+|---|---|---|
+| Ask questions | on | The super prompt's Requirements end with "Feel free to ask me as many questions as you'd like." — and `/superprompt` asks clarifying questions before running when a decision is unclear |
+| Extra instructions | empty | Free text added to the Requirements section of every generated super prompt |
+
 ## Notes
 
 - Prefer underscores? Rename `superprompt-generate.md` to `superprompt_generate.md` — the command name is the filename.

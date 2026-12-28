@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="128" alt="Super Prompt Generator logo"></p>
+
 # Super Prompt Generator
 
 Two commands for your AI coding agent that rewrite a short prompt into a **super prompt** (a structured spec: context, goal, requirements, out-of-scope, deliverables, acceptance criteria) — and either run it immediately or just show it.
